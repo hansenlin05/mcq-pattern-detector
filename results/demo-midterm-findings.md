@@ -12,6 +12,8 @@ A student asks a different question. Is there any edge over blind guessing, even
 
 Seven questions were checked. Answers were spread over B, C, D and E. A appeared 0 times.
 
+This table is a shortlist for guessing, not a list of right answers. Chance is what blind guessing would get. Hit rate is how often a clue found the right answer in this paper. Gain is the gap in percentage points. Questions is how many questions the clue could be tried on.
+
 | Clue | Chance | Hit rate | Gain | Questions | Action |
 |---|---|---|---|---|---|
 | Options that repeat stem words | 26% | 0% | -26 points | 4 | Avoid |
@@ -24,7 +26,17 @@ Seven questions were checked. Answers were spread over B, C, D and E. A appeared
 | Neither longest nor shortest | 44% | 50% | +6 points | 6 | Pick |
 | No absolute wording | 70% | 75% | +5 points | 4 | Pick |
 
-The first three are the largest gaps. None survived the strict checks, so treat them as observations to try, not as rules about this examiner.
+### How to use the table
+
+Use what you know first. Read the question, work out what you can, and cross out every option you can rule out. Only then look at the options still left.
+
+Compare those remaining options with the table. Pick means give a matching option a little extra weight among the ones still left. Avoid means treat a matching option as a little less likely among the ones still left. Neither word means the option is certain. A picked option can still be wrong, and an avoided option can still be right.
+
+If two clues point the same way, the choice becomes a little stronger. If they disagree, stop using clues and make your best judgement instead. Never use a clue to overturn something you actually know.
+
+Here is the whole idea in one example. You are left with two options. One was the middle length option when all options were compared, and the other repeated words from the question. The table gives a small push to the middle length option and a small warning about the repeated words. That is all the table does. It does not prove either option is right.
+
+The largest gaps are the first three rows. None survived the strict checks, so treat them as observations to try, not as rules about this examiner.
 
 Two common pieces of advice did not help here. The longest option was right 29% of the time against 26% by chance. Absolute wording was right 25% of the time against 30% by chance.
 
