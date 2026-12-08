@@ -1,0 +1,83 @@
+# MCQ Pattern Detector
+
+This tool helps a student who has not studied pick answers on a multiple choice paper. It looks at past papers from the same course and reports clues that did better than blind guessing. A clue never replaces real knowledge. It only narrows the options when the student is unsure.
+
+The code works on its own. A copy of the shared helpers sits in `src/`. The original helpers live in `hansenlin05/reusable-scripts/01_exam_mcq_strategy`.
+
+## Two layers of results
+
+The tool prints one of four labels for each clue.
+
+| Label | Meaning | What to do |
+|---|---|---|
+| confirmed | Beats guessing, survives correction for testing many clues, and points the same way in both halves of the paper | Safe to use as a tiebreak |
+| possible | Beats guessing on at least 3 questions, but did not clear the strict checks | Worth a try when the answer is unknown |
+| thin | Beats guessing on 1 or 2 questions only | Too little data to rely on |
+| none | Does not beat guessing | Ignore |
+
+The first version of this project only reported confirmed clues. That design answered the wrong question. It tested whether an examiner had a habit. A student needs something weaker: any edge over blind guessing, even a small and noisy one. Both layers are now printed, and the weaker layer is clearly marked so it cannot be mistaken for a finding about the examiner.
+
+## The idea
+
+A clue is a rule about the options. One rule says "the answer is B". Another says "the answer is the longest option". For each question the tool marks the options that fit the rule, then checks whether the right answer is among them.
+
+Random guessing depends on how many options the rule marks. If a rule marks one of four options, guessing is right 25% of the time. If it marks two of four, guessing is right 50% of the time. The tool compares the rule with that figure, not with a fixed 25%.
+
+For a multi-select question, each option is judged on its own. The chance rate is the number of correct options divided by the number of options. The number of right answers is never guessed in advance.
+
+## Run it
+
+Python 3, standard library only.
+
+```bash
+cd src
+
+# single-answer questions
+python run_checks.py --pe2 questions.json --alpha 0.05 --holdout
+
+# select-all-that-apply questions
+python multi_checks.py --bank multi_questions.json --alpha 0.05
+```
+
+Both tools print one row per clue. `n` is the number of questions the clue applies to. `chance` is the guessing rate. `hit rate` is how often the clue finds the answer. `gain` is the gap between the two. `p` and `q` show how unusual the gain is. `tier` is the label from the table above. A short list of usable clues is printed at the end.
+
+## Data format
+
+The single-answer reader expects an array of objects with `n`, `opts`, `ans`, `stem`, and an optional `lo` or `stem_clean`. The Markdown reader expects blocks headed `## Q<number>`, four options written as `**A.**` to `**D.**`, and a line with `Correct answer: X`.
+
+The multi-select reader expects an array of objects with `n`, `opts`, `correct` as a list of letters, and `stem`.
+
+## Clues checked
+
+| Group | Clues |
+|---|---|
+| Answer position | A, B, C, D, and the share of each position |
+| Option length | longest, shortest, longest with ties, middle, neither longest nor shortest |
+| Numbers | odd, negative, a multiple of five, contains zero |
+| Wording | hedge words, no hedge words, absolute words, no absolute words, negative words, all or none above, words shared with the stem, words reused from another question stem |
+| Option pairs | options that have a contrasting twin |
+| Per word | any content word that appears in at least two options |
+
+The length, wording and contrast families come from long-standing test-taking advice and item-writing research. Letter preferences and rhymes about three long options and one short option were dropped because published guidance contradicts them and large published banks disagree.
+
+## Results on a real paper
+
+`results/` holds a worked example: the checks run on a real midterm from an upper-year university course. It records every round, including the rounds where nothing survived. Question text and answer keys are not stored here, only counts and hit rates.
+
+## Read more
+
+`docs/methodology.md` explains the calculations in plain language, lists the sources of each clue family, and states the limits.
+
+## Limits
+
+A confirmed clue only narrows the options when a student is unsure. It does not replace knowing the material. A paper with a few questions cannot support a strong claim. A possible clue may be luck, so it should be tested again on the next past paper. Published high stakes exams deliberately balance answer positions, which weakens letter-based clues. Past papers, answer keys, and personal data are not stored here.
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `src/mcq_framework.py` | Question model, readers, and the checks |
+| `src/run_checks.py` | Single-answer command line tool and rule list |
+| `src/multi_checks.py` | Multi-select command line tool |
+| `docs/methodology.md` | Plain language method note |
+| `results/` | Published check results on one real midterm paper |
