@@ -53,19 +53,21 @@ These are the only two clues that cleared the weaker bar. Large gaps on 4 questi
 
 ## Answer letter spread
 
-Single and multi-select questions were counted together. Each correct letter on a multi-select question counted once.
+The 7 single-answer and 4 multi-select questions checked above were counted together. Each correct letter on a multi-select question counted once.
 
 | Letter | Correct selections | Share | Questions containing it |
 |---|---|---|---|
-| B | 6 | 30% | 6 of 15 |
-| D | 5 | 25% | 5 of 15 |
-| C | 4 | 20% | 4 of 15 |
-| E | 3 | 15% | 3 of 15 |
-| A | 2 | 10% | 2 of 15 |
+| B | 6 | 30% | 6 of 11 |
+| D | 5 | 25% | 5 of 11 |
+| C | 4 | 20% | 4 of 11 |
+| E | 3 | 15% | 3 of 11 |
+| A | 2 | 10% | 2 of 11 |
 
 B leads by a small margin. It stays below the 35% level used by item banks as a warning. The single-answer questions alone had no A at all, but 7 questions are too few to call that a habit.
 
 ## Earlier rounds and what they showed
+
+These rounds were run with earlier versions of the checks, so their corrected scores are historical.
 
 ### Round 1: first rule family
 

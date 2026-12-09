@@ -20,18 +20,20 @@ The strict layer was designed to answer "does this examiner leave a habit". That
 
 | Label | Rule |
 |---|---|
-| confirmed | At least 5 questions, gain at least 10 points, survives correction for many clues, same direction in both halves and in every paper supplied |
-| possible | Gain above zero on at least 3 questions, but one or more strict checks failed |
-| thin | Gain above zero on 1 or 2 questions |
-| none | Gain at zero or below |
+| confirmed | At least 5 questions, gain of at least 10 points in one direction, survives correction for many clues, same sign in both halves and in every paper supplied |
+| possible | Gain of at least 5 points in one direction on at least 3 questions, but one or more strict checks failed |
+| thin | A directional gap under 5 points, or on fewer than 3 questions |
+| none | No gap between hit rate and chance |
 
 A possible clue is printed with its sample size and a warning. It is an observation, not a finding about the examiner. A student may try it only on questions they cannot answer.
+
+A negative gap points the other way: the options fitting the clue are right less often than chance. The strict checks and the correction apply in that direction too, so an avoid clue is held to the same standard as a pick clue.
 
 For multi-select questions the strict layer uses correction across the whole clue family. The weaker layer needs a p value below 0.20. The p value comes from exact permutation: the tool rebuilds every possible answer set with the same number of correct options and counts how often it gives a gain as large as the one observed.
 
 ## Checks before a clue is confirmed
 
-A check that cannot be run is marked as untested. It is not treated as a pass. The optional train and holdout check uses one part of the paper to find clues and a separate part to confirm them.
+A check that cannot run, such as the cross-paper check when only one paper is supplied, is skipped for that run. A clue confirmed on one paper alone should be rechecked on the next paper. The optional train and holdout check fits a clue on one part of the paper and confirms it on a disjoint part, and clues that reuse words from other question stems are fitted on the training part only.
 
 ## Where the rules come from
 

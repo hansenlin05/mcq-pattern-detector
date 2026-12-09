@@ -10,12 +10,14 @@ The tool prints one of four labels for each clue.
 
 | Label | Meaning | What to do |
 |---|---|---|
-| confirmed | Beats guessing, survives correction for testing many clues, and points the same way in both halves of the paper | Safe to use as a tiebreak |
-| possible | Beats guessing on at least 3 questions, but did not clear the strict checks | Worth a try when the answer is unknown |
-| thin | Beats guessing on 1 or 2 questions only | Too little data to rely on |
-| none | Does not beat guessing | Ignore |
+| confirmed | Clears every strict check in its direction: at least 5 questions, at least 10 points of gain, correction for testing many clues, and the same sign in both halves and in every paper supplied | Safe to use as a tiebreak |
+| possible | At least 5 points of gain in one direction on at least 3 questions, but one or more strict checks failed | Worth a try when the answer is unknown |
+| thin | A directional gap under 5 points, or on fewer than 3 questions | Too little data to rely on |
+| none | No gap between hit rate and chance | Ignore |
 
 The first version of this project only reported confirmed clues. That design answered the wrong question. It tested whether an examiner had a habit. A student needs something weaker: any edge over blind guessing, even a small and noisy one. Both layers are now printed, and the weaker layer is clearly marked so it cannot be mistaken for a finding about the examiner.
+
+A negative gap means the options fitting the clue are right less often than chance. The tool reports those as avoid, and the strict checks apply in that direction too, so an avoid clue can be confirmed.
 
 ## The idea
 
