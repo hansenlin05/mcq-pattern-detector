@@ -35,6 +35,16 @@ For multi-select questions the strict layer uses correction across the whole clu
 
 A check that cannot run, such as the cross-paper check when only one paper is supplied, is skipped for that run. A clue confirmed on one paper alone should be rechecked on the next paper. The optional train and holdout check fits a clue on one part of the paper and confirms it on a disjoint part, and clues that reuse words from other question stems are fitted on the training part only.
 
+## Class poll check
+
+In-class poll data gives a different clue: how the class voted. For a single-answer question the tool marks the most-voted option and compares that with the 1/m guessing rate. It also checks the top two options and the least-voted option.
+
+For a multi-select question each option is judged on its own. The tool compares the vote share of correct and incorrect options with an AUC, the precision of the top k options, and the share of options above 50%. The top-k check uses the number of keyed options, which a student does not know during an exam, so it measures the strength of the signal rather than a usable rule.
+
+The reference distribution is built by shuffling the keyed options within each question. This keeps the number of correct options and the vote counts fixed, and asks how often a random key would look as good. The poll check does not use question text, so it can run on items whose options were cut off.
+
+A poll result describes what the class knew after teaching or discussion. It is not a property of the examiner and it is not available during an exam.
+
 ## Where the rules come from
 
 | Source | Idea used |

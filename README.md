@@ -27,6 +27,8 @@ Random guessing depends on how many options the rule marks. If a rule marks one 
 
 For a multi-select question, each option is judged on its own. The chance rate is the number of correct options divided by the number of options. The number of right answers is never guessed in advance.
 
+A poll clue uses the class vote counts instead of the option text. It asks whether the most-voted option, or the options above 50%, were more often correct than guessing would be.
+
 ## Run it
 
 Python 3, standard library only.
@@ -39,15 +41,20 @@ python run_checks.py --pe2 questions.json --alpha 0.05 --holdout
 
 # select-all-that-apply questions
 python multi_checks.py --bank multi_questions.json --alpha 0.05
+
+# class poll responses
+python poll_checks.py --bank poll_questions.json
 ```
 
-Both tools print one row per clue. `n` is the number of questions the clue applies to. `chance` is the guessing rate. `hit rate` is how often the clue finds the answer. `gain` is the gap between the two. `p` and `q` show how unusual the gain is. `tier` is the label from the table above. A short list of usable clues is printed at the end.
+Each tool prints one row per clue. `n` is the number of questions the clue applies to. `chance` is the guessing rate. `hit rate` is how often the clue finds the answer. `gain` is the gap between the two. `p` and `q` show how unusual the gain is. `tier` is the label from the table above. A short list of usable clues is printed at the end.
 
 ## Data format
 
 The single-answer reader expects an array of objects with `n`, `opts`, `ans`, `stem`, and an optional `lo` or `stem_clean`. The Markdown reader expects blocks headed `## Q<number>`, four options written as `**A.**` to `**D.**`, and a line with `Correct answer: X`.
 
 The multi-select reader expects an array of objects with `n`, `opts`, `correct` as a list of letters, and `stem`.
+
+The poll reader expects `n`, `correct` as a list of letters, and `votes` as a map from each option letter to its vote count. `n_opts` is optional and is inferred when absent.
 
 ## Clues checked
 
@@ -59,12 +66,13 @@ The multi-select reader expects an array of objects with `n`, `opts`, `correct` 
 | Wording | hedge words, no hedge words, absolute words, no absolute words, negative words, all or none above, words shared with the stem, words reused from another question stem |
 | Option pairs | options that have a contrasting twin |
 | Per word | any content word that appears in at least two options |
+| Poll consensus | most-voted option, top two options, least-voted option, top k options, option-level vote share |
 
 The length, wording and contrast families come from long-standing test-taking advice and item-writing research. Letter preferences and rhymes about three long options and one short option were dropped because published guidance contradicts them and large published banks disagree.
 
-## Results on a real paper
+## Results on real samples
 
-`results/` holds a worked example: the checks run on a real midterm from an upper-year university course. It records every round, including the rounds where nothing survived. Question text and answer keys are not stored here, only counts and hit rates.
+`results/` holds two worked examples from upper-year university courses. One is a written midterm. The other is a set of in-class poll responses. Both record every round, including the rounds where nothing survived. Question text and answer keys are not stored here, only counts and hit rates.
 
 ## Read more
 
@@ -81,5 +89,6 @@ A confirmed clue only narrows the options when a student is unsure. It does not 
 | `src/mcq_framework.py` | Question model, readers, and the checks |
 | `src/run_checks.py` | Single-answer command line tool and rule list |
 | `src/multi_checks.py` | Multi-select command line tool |
+| `src/poll_checks.py` | Class poll command line tool |
 | `docs/methodology.md` | Plain language method note |
-| `results/` | Published check results on one real midterm paper |
+| `results/` | Published check results on two real samples |
