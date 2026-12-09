@@ -1,0 +1,39 @@
+name: Vendored helper sync check
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare vendored helpers with upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          drift=0
+          for f in mcq_framework.py multi_checks.py run_checks.py; do
+            vendored=$(curl -sS "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/src/$f" | jq -r .sha)
+            upstream=$(curl -sS "https://api.github.com/repos/hansenlin05/reusable-scripts/contents/01_exam_mcq_strategy/$f" | jq -r .sha)
+            if [ "$vendored" != "$upstream" ]; then
+              echo "DRIFT: $f (vendored $vendored vs upstream $upstream)"
+              drift=1
+            fi
+          done
+          if [ "$drift" -eq 1 ]; then
+            existing=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Vendored helpers diverged" --json number --jq 'length')
+            if [ "$existing" -eq 0 ]; then
+              gh issue create -R "$GITHUB_REPOSITORY" \
+                --title "Vendored helpers diverged from reusable-scripts" \
+                --body "The weekly blob-SHA comparison found drift between src/ helpers and hansenlin05/reusable-scripts/01_exam_mcq_strategy/. To resync: clone reusable-scripts, copy 01_exam_mcq_strategy/*.py into src/, commit in both repositories as appropriate."
+            fi
+          else
+            echo "No drift: vendored helpers match upstream by content hash."
+          fi
