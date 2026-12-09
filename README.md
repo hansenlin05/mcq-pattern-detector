@@ -2,7 +2,7 @@
 
 This tool helps a student who has not studied pick answers on a multiple choice paper. It looks at past papers from the same course and reports clues that did better than blind guessing. A clue never replaces real knowledge. It only narrows the options when the student is unsure.
 
-The code works on its own. A copy of the shared helpers sits in `src/`. The original helpers live in `hansenlin05/reusable-scripts/01_exam_mcq_strategy`. A weekly check compares the copies by content hash and opens an issue if they diverge.
+The code works on its own. A copy of the shared helpers sits in `src/`. The original helpers live in `hansenlin05/reusable-scripts/01_exam_mcq_strategy`. A weekly check compares the copies by content hash and opens an issue if they diverge. The extra stability script is compared in the same way.
 
 ## Two layers of results
 
@@ -44,6 +44,9 @@ python multi_checks.py --bank multi_questions.json --alpha 0.05
 
 # class poll responses
 python poll_checks.py --bank poll_questions.json
+
+# permutation, leave-one-out, and overlap checks for numeric clues
+python stability.py --pe2 questions.json --trials 10000 --rule "closest to mean"
 ```
 
 Each tool prints one row per clue. `n` is the number of questions the clue applies to. `chance` is the guessing rate. `hit rate` is how often the clue finds the answer. `gain` is the gap between the two. `p` and `q` show how unusual the gain is. `tier` is the label from the table above. A short list of usable clues is printed at the end.
@@ -62,13 +65,13 @@ The poll reader expects `n`, `correct` as a list of letters, and `votes` as a ma
 |---|---|
 | Answer position | A, B, C, D, and the share of each position |
 | Option length | longest, shortest, longest with ties, middle, neither longest nor shortest |
-| Numbers | odd, negative, a multiple of five, contains zero |
+| Numbers | odd, negative, a multiple of five, contains zero, closest to mean, closest to median, middle numeric rank, answer is sum of two others |
 | Wording | hedge words, no hedge words, absolute words, no absolute words, negative words, all or none above, words shared with the stem, words reused from another question stem |
 | Option pairs | options that have a contrasting twin |
 | Per word | any content word that appears in at least two options |
 | Poll consensus | most-voted option, top two options, least-voted option, top k options, option-level vote share |
 
-The length, wording and contrast families come from long-standing test-taking advice and item-writing research. Letter preferences and rhymes about three long options and one short option were dropped because published guidance contradicts them and large published banks disagree.
+The length, wording and contrast families come from long-standing test-taking advice and item-writing research. Numeric rules run only when every option is a plain number. Letter preferences and rhymes about three long options and one short option were dropped because published guidance contradicts them and large published banks disagree. The tested-and-rejected cases are recorded in `docs/false-positives.md`.
 
 ## Results on real samples
 
@@ -76,7 +79,7 @@ The length, wording and contrast families come from long-standing test-taking ad
 
 ## Read more
 
-`docs/methodology.md` explains the calculations in plain language, lists the sources of each clue family, and states the limits.
+`docs/methodology.md` explains the calculations in plain language, lists the sources of each clue family, and states the limits. `docs/clue-catalog.md` keeps the checked clues with their counts. `docs/false-positives.md` explains results that looked strong and failed later checks. `docs/student-checklist.md` lists the reading and elimination steps that come before any clue.
 
 ## Limits
 
@@ -90,5 +93,9 @@ A confirmed clue only narrows the options when a student is unsure. It does not 
 | `src/run_checks.py` | Single-answer command line tool and rule list |
 | `src/multi_checks.py` | Multi-select command line tool |
 | `src/poll_checks.py` | Class poll command line tool |
+| `src/stability.py` | Permutation, leave-one-out, and overlap checks |
 | `docs/methodology.md` | Plain language method note |
+| `docs/clue-catalog.md` | Checked clues with counts and verdicts |
+| `docs/false-positives.md` | Results that failed later checks |
+| `docs/student-checklist.md` | Reading and elimination steps |
 | `results/` | Published check results on two real samples |

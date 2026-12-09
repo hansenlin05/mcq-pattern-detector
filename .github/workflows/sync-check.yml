@@ -19,7 +19,7 @@ jobs:
         run: |
           set -e
           drift=0
-          for f in mcq_framework.py multi_checks.py run_checks.py; do
+          for f in mcq_framework.py multi_checks.py poll_checks.py run_checks.py stability.py; do
             vendored=$(curl -fsS "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/src/$f" | jq -r .sha)
             upstream=$(curl -fsS "https://api.github.com/repos/hansenlin05/reusable-scripts/contents/01_exam_mcq_strategy/$f" | jq -r .sha)
             if [ -z "$vendored" ] || [ "$vendored" = "null" ] || [ -z "$upstream" ] || [ "$upstream" = "null" ]; then

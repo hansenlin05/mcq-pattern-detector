@@ -12,6 +12,8 @@ A clue that marks every option, or no option, carries no information and is skip
 
 The hit rate is how often the clue finds the right answer. The gain is the hit rate minus the guessing rate. A clue that is right 60% of the time when guessing would be right 25% of the time has a gain of 35 percentage points.
 
+A high hit rate alone is not useful. One topic word in the working papers was right 55% of the time against a 30% chance, a gain of 25 points. A group of risk words was right 53% of the time against a 51% chance, a gain of 2 points. A 50% hit-rate rule would accept both. A gain rule accepts the first and rejects the second. A student may aim to guess right half the time. That is a goal, not a rule for accepting a clue.
+
 The tool also works out how unusual the gain is, given the number of questions. A large gain on two questions is not convincing. A smaller gain on many questions can be.
 
 ## Two layers of reporting
@@ -45,6 +47,10 @@ The reference distribution is built by shuffling the keyed options within each q
 
 A poll result describes what the class knew after teaching or discussion. It is not a property of the examiner and it is not available during an exam.
 
+## Extra stability checks
+
+`stability.py` adds three checks that the main table does not print. A permutation test shuffles the answer letters inside each question and counts how often chance alone gives a gap as large as the one observed. Leave-one-out removes each usable question in turn and shows whether one question drives the gain. The overlap-free helper removes questions already explained by a related clue and recomputes the gain. A clue should keep its direction under all three checks before it is treated as more than an observation.
+
 ## Where the rules come from
 
 | Source | Idea used |
@@ -60,9 +66,15 @@ A poll result describes what the class knew after teaching or discussion. It is 
 | NCLEX and select all that apply guidance | Judge each option separately and do not guess the number of correct options |
 | Chinese exam advice columns | Contrasting options, absolute wording, and words repeated from the stem |
 
-Letter rhymes such as "three long and one short" were not added. Published analyses of high stakes exams report balanced answer positions, and the advice columns disagree with each other on which letter to pick. Rules about calculating answers, such as checking the last digit of a number, need arithmetic rather than a text clue and are out of scope.
+Letter rhymes such as "three long and one short" were not added. Published analyses of high stakes exams report balanced answer positions, and the advice columns disagree with each other on which letter to pick. Numeric rules such as closest to mean are included, but only when every option is a plain number. Rules that need unit conversion or a worked calculation are out of scope.
 
 A grammar agreement rule was also left out. It is often recommended but cannot be measured reliably from plain text alone.
+
+## Why many clue families fail
+
+Item-writing guidance asks writers to make options similar in length and format, to place correct answers evenly across letters, and to build distractors from common errors. Those practices remove the signals that popular rhymes depend on. Writers who know a trick is popular can also write the correct option in the style that the trick rejects. A clue found in one practice bank may be a feature of that bank rather than of the exam.
+
+For numeric options, distractors are often built from the correct value by a multiplier or an intermediate step. That makes answers gather near the middle of the ordered options. This gives the closest-to-mean clue a reason to work, while also making simpler rules such as pick the second largest value unstable. Extreme values can be traps, but they can also be right. A unit or sign check is safer than a blanket ban.
 
 ## Limits
 

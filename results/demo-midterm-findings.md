@@ -99,7 +99,7 @@ The tool now reports both. The weaker layer needs a gap of at least 5 points on 
 
 Letter rhymes such as three long options and one short option were left out. Published analyses of high stakes exams find balanced answer positions, and advice columns disagree with each other about which letter to pick.
 
-Arithmetic tricks such as checking the last digit need calculation, not a text clue. Grammar agreement is often recommended but cannot be measured reliably from plain text.
+Arithmetic tricks such as checking the last digit need calculation, not a text clue. The numeric rule family was not applied here because the options on this paper are not all plain numbers. Grammar agreement is often recommended but cannot be measured reliably from plain text.
 
 ## Limits
 
