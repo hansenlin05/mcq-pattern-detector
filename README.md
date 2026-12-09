@@ -2,7 +2,7 @@
 
 This tool helps a student who has not studied pick answers on a multiple choice paper. It looks at past papers from the same course and reports clues that did better than blind guessing. A clue never replaces real knowledge. It only narrows the options when the student is unsure.
 
-The code works on its own. A copy of the shared helpers sits in `src/`. The original helpers live in `hansenlin05/reusable-scripts/01_exam_mcq_strategy`.
+The code works on its own. A copy of the shared helpers sits in `src/`. The original helpers live in `hansenlin05/reusable-scripts/01_exam_mcq_strategy`. A weekly check compares the copies by content hash and opens an issue if they diverge.
 
 ## Two layers of results
 
