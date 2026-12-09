@@ -43,6 +43,17 @@ Rank of the correct option by length, 1 = longest:
 
 The cleaned sample shows more, because truncated items distort the length ranking: a long option that got cut short looks average. Even so, the middle-length edge does not survive correction for testing 21 clues: the smallest corrected score is 0.925 on the full sample and 0.578 on the cleaned sample.
 
+`stability.py` separates the two samples:
+
+| Sample | Gain | Permutation p, two-sided | Range after dropping one question | Driven by one question |
+|---|---|---|---|---|
+| Cleaned, 22 questions | +11.8 points | 0.286 | +8.6 to +14.8 points | No |
+| Full, 26 questions | +2.9 points | 0.830 | -0.1 to +5.1 points | Yes, unstable |
+
+So on well-transcribed items the edge is not carried by a single question, but it is also not large enough to call a habit: p = 0.29 makes it a clue worth a try, not a rule. On the full sample it disappears, which is the same lesson as above: length results depend on clean text.
+
+The numeric rules, closest to mean, closest to median and middle numeric rank, fire on zero questions in this bank. Almost every option is prose rather than a number, so those clues cannot be tested here.
+
 ## Single-answer: wording
 
 | Clue | Hit / fired | Gain | Reading |
@@ -78,8 +89,8 @@ That is 35 keyed options over 62 offered options: about 56%, and 2.5 keyed per q
 Ranked by strength, for a question you cannot answer at all:
 
 1. On a multi-select item, start from about half the options. Circle two on a four-option question, two or three on a five-option question. This is the only habit that repeats across both batches.
-2. On a single-answer item, prefer the middle-length options and do not trust "pick the longest". The gain is about 12 points on well-transcribed items, and one time in eight that is luck.
-3. Treat A as slightly less likely than the others. The gap has a 0.19 chance of luck, so it is a tiebreak at best.
+2. On a single-answer item, prefer the middle-length options and do not trust "pick the longest". The gain is about 12 points on well-transcribed items, with a permutation p of 0.29, so treat it as a tiebreak and not as a rule.
+3. Treat A as slightly less likely than the others. The gap has a 0.19 chance of luck on a one-sided reading, so it is a tiebreak at best.
 4. Avoid absolute wording, but only as a last tiebreak: nine questions support it.
 5. Do not use stem echo or cross-question echo here. Both point the wrong way in this sample.
 
