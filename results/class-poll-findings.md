@@ -39,6 +39,8 @@ No single-answer clue reached the confirmed layer. The smallest corrected score 
 
 No multi-select clue reached even the weak layer. The smallest chance of luck was 0.32. The text of the options did not carry a signal that survived the larger sample.
 
+A later round reads the same items in a different way: not as votes, but as a style sample written by the same instructor, after cleaning up the OCR text. See `same-setter-style-findings.md`. The cleaned rerun also finds no confirmed clue; the only clue with a repeatable edge is option length, and the poll-specific clues above are not affected by it.
+
 ## How to use it
 
 Use knowledge first. A poll clue is for a question you cannot answer at all.

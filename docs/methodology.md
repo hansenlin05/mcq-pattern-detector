@@ -51,6 +51,14 @@ A poll result describes what the class knew after teaching or discussion. It is 
 
 `stability.py` adds three checks that the main table does not print. A permutation test shuffles the answer letters inside each question and counts how often chance alone gives a gap as large as the one observed. Leave-one-out removes each usable question in turn and shows whether one question drives the gain. The overlap-free helper removes questions already explained by a related clue and recomputes the gain. A clue should keep its direction under all three checks before it is treated as more than an observation.
 
+## The same items read as a style sample
+
+A poll item carries two separate records: how the class voted, and how the instructor wrote the stem and options. The second record needs no vote data. Drop the votes, keep the key, and the poll bank becomes one more batch of questions from the same instructor, which is often the largest style sample a student can get.
+
+The text checks then run exactly as they do for any paper. Items whose options were cut off by OCR are cleaned first, and the run is repeated on the cleaned subset, because a truncated option distorts every length clue. In practice the cleaning moves the length results by several points, so both numbers belong in the report.
+
+A style sample is not a copy of the exam. A clicker item usually offers fewer options than a written question, which changes both the guessing rate and the set of letters that can be correct. The pooled sample therefore mixes formats, and a clue that only fires in one format should not be read as a habit of the instructor.
+
 ## Where the rules come from
 
 | Source | Idea used |
