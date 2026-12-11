@@ -75,7 +75,7 @@ The length, wording and contrast families come from long-standing test-taking ad
 
 ## Results on real samples
 
-`results/` holds three worked examples from upper-year university courses. One is a written midterm. One is a set of in-class poll responses. One reuses the poll items as a style sample from the same instructor, with the vote counts thrown away. All three record every round, including the rounds where nothing survived. Question text and answer keys are not stored here, only counts and hit rates.
+`results/` holds four worked examples from upper-year university courses. One is a written midterm. One is a set of in-class poll responses. One reuses the poll items as a style sample from the same instructor, with the vote counts thrown away. One weights the exam above the polls and separates earlier from later polls to model a later exam with the same format. All four record every round, including the rounds where nothing survived. Question text and answer keys are not stored here, only counts and hit rates.
 
 A poll item can be read two ways. As a vote it says what the class agreed on. As a style sample it says how the same instructor writes options. The second reading needs no vote data at all, so it also works for any past paper you can find.
 
